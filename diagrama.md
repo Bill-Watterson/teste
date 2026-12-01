@@ -4,8 +4,6 @@ erDiagram
     EMPRESTIMO ||--o{ ITEM_EMPRESTIMO : "contém"
     MATERIAL ||--o{ ITEM_EMPRESTIMO : "está em"
 
-    MATERIAL ||--o| MATERIAL_LIVRO : "pode ser"
-
     USUARIO {
         int id PK
         string nome
