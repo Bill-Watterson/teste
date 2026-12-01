@@ -32,14 +32,6 @@ erDiagram
         datetime data_hora
     }
 
-    PAGAMENTO_MULTA {
-        int id PK
-        int emprestimo_id FK
-        double valor
-        string forma_pagamento
-        datetime data_hora
-    }
-
     MATERIAL {
         int codigo PK
         string titulo
