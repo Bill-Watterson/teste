@@ -1,40 +1,28 @@
 ```mermaid
 erDiagram
-    USUARIO ||--o{ EMPRESTIMO : "realiza"
-    EMPRESTIMO ||--o{ ITEM_EMPRESTIMO : "contém"
-    MATERIAL ||--o{ ITEM_EMPRESTIMO : "está em"
+    USUARIOS ||--o{ EMPRESTIMOS : "realiza"
+    LIVROS ||--o{ EMPRESTIMOS : "vinculado a"
 
-    USUARIO {
-        int id PK
-        string nome
-        string matricula
-        string tipo_usuario
-        boolean bloqueado
+    USUARIOS {
+        INTEGER id PK "Chave primária (autoincremento)"
+        VARCHAR(150) nome "Não nulo"
+        VARCHAR(50) matricula UK "Único, não nulo"
     }
 
-    EMPRESTIMO {
-        int id PK
-        int usuario_id FK
-        string status
-        datetime data_emprestimo
-        datetime data_prevista_devolucao
-        datetime data_devolucao
+    LIVROS {
+        INTEGER id PK "Chave primária (autoincremento)"
+        VARCHAR(200) titulo "Não nulo"
+        VARCHAR(150) autor "Não nulo"
+        INTEGER ano "Não nulo"
+        BOOLEAN disponivel "Padrão: True"
     }
 
-    ITEM_EMPRESTIMO {
-        int id PK
-        int emprestimo_id FK
-        int material_codigo FK
-        int quantidade
-        datetime data_hora
+    EMPRESTIMOS {
+        INTEGER id PK "Chave primária (autoincremento)"
+        INTEGER usuario_id FK "Referência para usuarios.id"
+        INTEGER livro_id FK "Referência para livros.id"
+        VARCHAR(30) data_emprestimo "Não nulo (YYYY-MM-DD HH:MM)"
+        VARCHAR(30) data_devolucao "Nulo enquanto ativo"
+        BOOLEAN ativo "Padrão: True"
     }
-
-    MATERIAL {
-        int codigo PK
-        string titulo
-        int ano_publicacao
-        boolean disponivel
-        string tipo
-    }
-
 ```
