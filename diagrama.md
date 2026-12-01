@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     MESA ||--o{ ATENDIMENTO : "possui"
     ATENDIMENTO ||--o{ PEDIDO : "contem"
@@ -59,3 +60,4 @@ erDiagram
         int produto_codigo PK, FK
         string adicional
     }
+```
