@@ -6,8 +6,6 @@ erDiagram
     MATERIAL ||--o{ ITEM_EMPRESTIMO : "está em"
 
     MATERIAL ||--o| MATERIAL_LIVRO : "pode ser"
-    MATERIAL ||--o| MATERIAL_REVISTA : "pode ser"
-    MATERIAL ||--o| MATERIAL_TCC : "pode ser"
 
     USUARIO {
         int id PK
@@ -48,24 +46,6 @@ erDiagram
         int ano_publicacao
         boolean disponivel
         string tipo
-    }
-
-    MATERIAL_LIVRO {
-        int codigo PK, FK
-        string isbn
-        string editora
-    }
-
-    MATERIAL_REVISTA {
-        int codigo PK, FK
-        string issn
-        string edicao
-    }
-
-    MATERIAL_TCC {
-        int codigo PK, FK
-        string orientador
-        string curso
     }
 
 ```
