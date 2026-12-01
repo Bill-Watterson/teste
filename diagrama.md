@@ -2,7 +2,6 @@
 erDiagram
     USUARIO ||--o{ EMPRESTIMO : "realiza"
     EMPRESTIMO ||--o{ ITEM_EMPRESTIMO : "contém"
-    EMPRESTIMO ||--o{ PAGAMENTO_MULTA : "gera"
     MATERIAL ||--o{ ITEM_EMPRESTIMO : "está em"
 
     MATERIAL ||--o| MATERIAL_LIVRO : "pode ser"
